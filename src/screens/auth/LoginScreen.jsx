@@ -10,6 +10,7 @@ import SocialButton from '../../components/auth/SocialButton';
 import PrimaryButton from '../../components/common/PrimaryButton';
 import Divider from '../../components/common/Divider';
 import LanguagePicker from '../../components/common/LanguagePicker';
+import TermsAgreement from '../../components/auth/TermsAgreement';
 
 const validateLogin = (email, password, t) => {
   if (!email || !/\S+@\S+\.\S+/.test(email)) return t('auth.errors.invalidEmail');
@@ -70,6 +71,8 @@ const LoginScreen = ({ navigation }) => {
         onChangeText={setPassword}
         secureTextEntry
       />
+
+      <TermsAgreement />
 
       <PrimaryButton label={t('auth.login')} onPress={handleEmailLogin} loading={loading} />
 

@@ -101,12 +101,21 @@
       "passwordMismatch": "Passwords do not match",
       "fullNameRequired": "Full name is required",
       "loginFailed": "Invalid email or password",
-      "registerFailed": "Could not create account"
+      "registerFailed": "Could not create account",
+      "termsRequired": "Please agree to the Terms of Service and Privacy Policy to continue."
     },
     "referralCode": "Referral Code (optional)",
     "referralCodePlaceholder": "Got a friend's code? Enter it here",
     "referralBonusTitle": "Bonus unlocked! 🎉",
-    "referralBonusBody": "You and your friend both earned points for the referral."
+    "referralBonusBody": "You and your friend both earned points for the referral.",
+    "terms": {
+      "agreeLead": "I agree to the ",
+      "noticeLead": "By continuing you agree to our ",
+      "tos": "Terms of Service",
+      "and": " and ",
+      "privacy": "Privacy Policy",
+      "rules": "No objectionable, abusive or illegal content. Reports are reviewed within 24 hours, and content and users that break these rules are removed."
+    }
   },
   "friends": {
     "title": "Friends",

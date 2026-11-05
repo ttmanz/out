@@ -10,6 +10,7 @@ import AuthInput from '../../components/auth/AuthInput';
 import SocialButton from '../../components/auth/SocialButton';
 import PrimaryButton from '../../components/common/PrimaryButton';
 import Divider from '../../components/common/Divider';
+import TermsAgreement from '../../components/auth/TermsAgreement';
 
 const validateRegister = (fullName, email, password, confirmPassword, t) => {
   if (!fullName.trim()) return t('auth.errors.fullNameRequired');
@@ -29,10 +30,12 @@ const RegisterScreen = ({ navigation }) => {
   const [fieldError, setFieldError] = useState('');
   const [loading, setLoading] = useState(false);
   const [socialLoading, setSocialLoading] = useState(null);
+  const [agreed, setAgreed] = useState(false);
 
   const handleRegister = async () => {
     const error = validateRegister(fullName, email, password, confirmPassword, t);
     if (error) { setFieldError(error); return; }
+    if (!agreed) { setFieldError(t('auth.errors.termsRequired')); return; }
     setFieldError('');
     setLoading(true);
     const { error: authError } = await signUpWithEmail(email, password, fullName, referralCode);
@@ -50,6 +53,7 @@ const RegisterScreen = ({ navigation }) => {
   };
 
   const handleSocialLogin = async (provider, loginFn) => {
+    if (!agreed) { Alert.alert(t('common.error'), t('auth.errors.termsRequired')); return; }
     setSocialLoading(provider);
     const { error } = await loginFn();
     setSocialLoading(null);
@@ -99,6 +103,8 @@ const RegisterScreen = ({ navigation }) => {
         onChangeText={setConfirmPassword}
         secureTextEntry
       />
+
+      <TermsAgreement checked={agreed} onToggle={() => { setAgreed((v) => !v); setFieldError(''); }} />
 
       <PrimaryButton label={t('auth.register')} onPress={handleRegister} loading={loading} />
 
