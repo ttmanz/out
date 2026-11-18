@@ -4,6 +4,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 //
 //   Give Away posts                            — hidden after their end time -> deleted 24 hours after it
 //   Clip of the Day (not approved by an admin) -> deleted every Monday 03:00 UTC, video file included
+//   Stories                                    — deleted once older than app_settings 'story_expiry_days' (default 5), photo/video file included
 //
 // Find-Mee's other retention rules are NOT handled here (they stay as they are).
 // Run hourly by pg_cron (see supabase/migrations/20261009000000_giveaways_clips_cleanup_schedule.sql).
@@ -52,9 +53,12 @@ type Job = {
   keepUntilColumn?: string;
 };
 const ago = (ms: number) => () => new Date(Date.now() - ms).toISOString();
+// Story lifetime is a database setting so it can change without a new app build (read per run).
+let storyDays = 5;
 const JOBS: Job[] = [
   { table: 'giveaways', timeColumn: 'ends_at', cutoff: ago(1 * DAY), mediaColumns: ['photo_url', 'video_url'] },
   { table: 'daily_clips', timeColumn: 'created_at', cutoff: lastMondayPurge, mediaColumns: ['video_url'], onlyWhere: { is_approved: false } },
+  { table: 'stories', timeColumn: 'created_at', cutoff: () => new Date(Date.now() - storyDays * DAY).toISOString(), mediaColumns: ['photo_url', 'video_url'] },
 ];
 
 Deno.serve(async (req) => {
@@ -64,6 +68,9 @@ Deno.serve(async (req) => {
   const dry = new URL(req.url).searchParams.get('dry') === '1';
 
   const report: Record<string, unknown> = { dry };
+  const { data: setting } = await supabase.from('app_settings').select('value').eq('key', 'story_expiry_days').maybeSingle();
+  const days = Number(setting?.value);
+  storyDays = Number.isFinite(days) && days >= 1 ? days : 5;
   for (const job of JOBS) {
     const cutoff = job.cutoff();
     const idColumn = 'id';
