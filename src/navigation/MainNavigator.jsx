@@ -27,6 +27,9 @@ import ClubGroupsScreen from '../screens/main/ClubGroupsScreen';
 import CommunityWatchScreen from '../screens/main/CommunityWatchScreen';
 import ClubDetailScreen from '../screens/main/ClubDetailScreen';
 import CreateClubScreen from '../screens/main/CreateClubScreen';
+import ClubGalleryScreen from '../screens/main/ClubGalleryScreen';
+import ClubChatsScreen from '../screens/main/ClubChatsScreen';
+import ClubChatScreen from '../screens/main/ClubChatScreen';
 import AtVenueScreen from '../screens/main/AtVenueScreen';
 import VenueHubScreen from '../screens/main/VenueHubScreen';
 import VenueSearchScreen from '../screens/main/VenueSearchScreen';
@@ -120,6 +123,9 @@ const HomeStackNavigator = () => (
     <HomeStack.Screen name={ROUTES.COMMUNITY_WATCH}  component={CommunityWatchScreen} />
     <HomeStack.Screen name={ROUTES.CLUB_DETAIL}      component={ClubDetailScreen} />
     <HomeStack.Screen name={ROUTES.CREATE_CLUB}      component={CreateClubScreen} />
+    <HomeStack.Screen name={ROUTES.CLUB_GALLERY}     component={ClubGalleryScreen} />
+    <HomeStack.Screen name={ROUTES.CLUB_CHATS}       component={ClubChatsScreen} />
+    <HomeStack.Screen name={ROUTES.CLUB_CHAT}        component={ClubChatScreen} />
     <HomeStack.Screen name={ROUTES.AT_VENUE}          component={AtVenueScreen} />
     <HomeStack.Screen name={ROUTES.VENUE_HUB}        component={VenueHubScreen} />
     <HomeStack.Screen name={ROUTES.VENUE_SEARCH}     component={VenueSearchScreen} />

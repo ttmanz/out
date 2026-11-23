@@ -9,6 +9,7 @@ import {
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { useFocusEffect } from '@react-navigation/native';
 import { COLORS } from '../../constants/colors';
+import { ROUTES } from '../../constants/routes';
 import { useFeatureGate } from '../../hooks/useFeatureGate';
 import {
   getClub, getClubMembers, getMemberStatus, requestToJoin, approveMember, rejectMember,
@@ -456,6 +457,26 @@ const ClubDetailScreen = ({ navigation, route }) => {
           </View>
         )}
 
+        {/* Gallery + private chats — for approved members and the admin */}
+        {canPost && (
+          <View style={styles.extrasRow}>
+            <TouchableOpacity
+              style={styles.extraBtn}
+              onPress={() => navigation.navigate(ROUTES.CLUB_GALLERY, { clubId })}
+              activeOpacity={0.85}
+            >
+              <Text style={styles.extraBtnText}>📷  {t('clubGallery.title', 'Gallery')}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.extraBtn}
+              onPress={() => navigation.navigate(ROUTES.CLUB_CHATS, { clubId })}
+              activeOpacity={0.85}
+            >
+              <Text style={styles.extraBtnText}>🔒  {t('clubChats.title', 'Private chats')}</Text>
+            </TouchableOpacity>
+          </View>
+        )}
+
         {/* Admin: pending requests */}
         {isAdmin && pending.length > 0 && (
           <View style={styles.section}>
@@ -786,6 +807,12 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: '#27ae60',
   },
   memberBannerText: { fontSize: 14, color: '#27ae60', fontWeight: '600', textAlign: 'center' },
+  extrasRow: { flexDirection: 'row', gap: 10, marginHorizontal: 16, marginBottom: 16 },
+  extraBtn: {
+    flex: 1, backgroundColor: COLORS.surface, borderRadius: 12, paddingVertical: 14, alignItems: 'center',
+    borderWidth: 1, borderColor: COLORS.borderAccent,
+  },
+  extraBtnText: { fontSize: 14, fontWeight: '800', color: COLORS.primary },
   section: {
     marginHorizontal: 16, marginBottom: 16,
     backgroundColor: COLORS.surface, borderRadius: 14, padding: 14,
