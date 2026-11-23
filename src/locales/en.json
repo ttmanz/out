@@ -331,7 +331,8 @@
       "venue_revoked": "Your venue's approval was removed — customers can't claim rewards with you for now",
       "redemption_confirmed": "{{name}} confirmed your use of {{amount}} store credit",
       "redemption_rejected": "{{name}} declined your request to use {{amount}} store credit"
-    }
+    },
+    "clubChatMessage": "{{name}} sent a message in a private chat"
   },
   "venueHub": {
     "search": "Search Venues",
@@ -913,5 +914,52 @@
     "composePlaceholder": "Share an update with the community...",
     "memberBanner": "✅ You are a member of this community",
     "suspendedBanner": "⏸ This community is suspended — posting and joining are disabled"
+  },
+  "clubGallery": {
+    "title": "Gallery",
+    "add": "Add a photo",
+    "captionPlaceholder": "Add a caption (optional)",
+    "upload": "Upload",
+    "uploadFailed": "Could not upload the photo.",
+    "deleteTitle": "Delete photo?",
+    "deleteDesc": "This will remove the photo from the club gallery.",
+    "empty": "No photos yet - add the first one!"
+  },
+  "clubChats": {
+    "title": "Private chats",
+    "privacy": "Only the people in a chat can read it - not the club administrator and not other members. Up to {{n}} people per chat.",
+    "new": "New private chat",
+    "pick": "Choose who to chat with",
+    "noOthers": "There are no other members in this club yet.",
+    "namePlaceholder": "Chat name (optional)",
+    "start": "Start chat",
+    "createFailed": "Could not start the chat.",
+    "empty": "You have no private chats in this club yet.",
+    "noMessages": "No messages yet",
+    "untitled": "Private chat",
+    "limitTitle": "Chat is full",
+    "limitDesc": "A private chat can have at most {{n}} people, including you.",
+    "noAccess": "This chat is no longer available.",
+    "sendFailed": "Could not send your message.",
+    "blocked": "{{name}} is blocked. Their messages are hidden from you.",
+    "addPerson": "Add a person",
+    "addFailed": "Could not add this member.",
+    "leave": "Leave chat",
+    "leaveTitle": "Leave this chat?",
+    "leaveDesc": "You will no longer see this conversation.",
+    "people": "People in this chat",
+    "peopleShort": "people",
+    "tapForPeople": "tap for details",
+    "noMessagesYet": "No messages yet. Say hello!",
+    "nobodyToAdd": "Everyone in the club is already here.",
+    "deleteTitle": "Delete message?",
+    "deleteDesc": "This will permanently remove your message.",
+    "err": {
+      "max": "A private chat can have at most 5 people.",
+      "atLeastOne": "Pick at least one other member.",
+      "cannot": "You cannot chat with this member.",
+      "suspended": "This club is suspended.",
+      "notMember": "Everyone in the chat must be a member of the club."
+    }
   }
 }

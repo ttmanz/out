@@ -15,6 +15,7 @@ import {
   leaveClubChat, addClubChatMember, chatErrorMessage, MAX_CHAT_PEOPLE,
 } from '../../lib/clubChats';
 import { blockMember } from '../../lib/friends';
+import { setOpenConversationId } from '../../lib/pushNotifications';
 import { formatAgo } from '../../utils/format';
 import Avatar from '../../components/common/Avatar';
 import EmojiPickerButton from '../../components/common/EmojiPickerButton';
@@ -62,9 +63,14 @@ const ClubChatScreen = ({ navigation, route }) => {
     let channel;
     let timer;
     let cancelled = false;
+    // Don't pop a banner for a chat that's already on screen
+    setOpenConversationId(chatId);
     getSession().then(async ({ data: { session } }) => {
       if (cancelled || !session) return;
       setMyId(session.user.id);
+      // Opening the chat clears its alert
+      supabase.from('notifications').update({ read: true })
+        .eq('user_id', session.user.id).eq('type', 'club_chat_message').eq('reference_id', chatId).then(() => {});
       supabase.realtime.setAuth(session.access_token);
       if (!(await loadChat())) return;
       loadMessages();
@@ -79,6 +85,7 @@ const ClubChatScreen = ({ navigation, route }) => {
     });
     return () => {
       cancelled = true;
+      setOpenConversationId(null);
       if (timer) clearInterval(timer);
       if (channel) supabase.removeChannel(channel);
     };
@@ -105,7 +112,7 @@ const ClubChatScreen = ({ navigation, route }) => {
 
   const handleMessagePress = (m) => {
     if (m.sender_id === myId) {
-      Alert.alert(t('common.deletePostTitle', 'Delete message?'), t('common.deletePostDesc', 'This will permanently remove it.'), [
+      Alert.alert(t('clubChats.deleteTitle', 'Delete message?'), t('clubChats.deleteDesc', 'This will permanently remove your message.'), [
         { text: t('common.cancel', 'Cancel'), style: 'cancel' },
         {
           text: t('common.delete', 'Delete'), style: 'destructive',
@@ -117,7 +124,7 @@ const ClubChatScreen = ({ navigation, route }) => {
       ]);
       return;
     }
-    const name = m.sender?.full_name ?? t('common.unknown', 'this member');
+    const name = m.sender?.full_name ?? t('notifications.someone', 'Someone');
     Alert.alert(name, undefined, [
       { text: t('common.cancel', 'Cancel'), style: 'cancel' },
       {

@@ -20,6 +20,7 @@ const TYPE_ICON = {
   club_join_request: '🏛️',
   admin_message: '🛡️',
   message: '✉️',
+  club_chat_message: '🔒',
   new_post: '📣',
   content_report: '🚩',
   cashback_pending: '🧾',
@@ -62,6 +63,7 @@ const NotificationsScreen = ({ navigation }) => {
     if (item.type === 'club_join_request') return t('notifications.clubJoinRequest', { name: actor, club: item.reference_text ?? '' });
     if (item.type === 'admin_message') return t('notifications.adminMessage', { name: actor });
     if (item.type === 'message') return t('notifications.message', { name: actor });
+    if (item.type === 'club_chat_message') return t('notifications.clubChatMessage', { name: actor });
     if (item.type === 'new_post') return t('notifications.newPost', { name: actor });
     if (item.type === 'cashback_pending') {
       const key = { redemption: 'cashbackRedemptionPending', discount: 'cashbackDiscountPending' }[item.reference_type] ?? 'cashbackClaimPending';

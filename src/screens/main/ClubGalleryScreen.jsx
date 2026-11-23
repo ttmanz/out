@@ -188,7 +188,7 @@ const ClubGalleryScreen = ({ navigation, route }) => {
                 <View style={styles.viewerWho}>
                   <Avatar uri={viewing.profiles?.photo_url} name={viewing.profiles?.full_name} size={32} style={{ marginRight: 10 }} />
                   <View style={{ flex: 1 }}>
-                    <Text style={styles.viewerName}>{viewing.profiles?.full_name ?? t('common.unknown', 'Unknown')}</Text>
+                    <Text style={styles.viewerName}>{viewing.profiles?.full_name ?? t('notifications.someone', 'Someone')}</Text>
                     <Text style={styles.viewerTime}>{formatAgo(viewing.created_at)}</Text>
                   </View>
                   {viewing.user_id !== userId && (

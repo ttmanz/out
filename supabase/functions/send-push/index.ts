@@ -19,6 +19,7 @@ const TITLE_BODY: Record<string, (actor: string, excerpt: string | null) => { ti
   admin_message: (actor) => ({ title: 'Message from Find-Mee', body: `${actor} sent you a message` }),
   content_report: () => ({ title: 'New report', body: 'A member submitted a content report' }),
   message: (actor, excerpt) => ({ title: actor, body: excerpt ?? 'Sent you a message' }),
+  club_chat_message: (actor, excerpt) => ({ title: `${actor} · Private chat`, body: excerpt ?? 'Sent a message' }),
   new_post: (actor, excerpt) => ({ title: 'New post from a friend', body: `${actor} posted${excerpt ? `: ${excerpt}` : ''}` }),
 };
 

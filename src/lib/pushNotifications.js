@@ -13,7 +13,7 @@ Notifications.setNotificationHandler({
   handleNotification: async (notification) => {
     const data = notification.request.content.data ?? {};
     const isOpenConversationMessage =
-      data.type === 'message' && data.reference_id === getOpenConversationId();
+      (data.type === 'message' || data.type === 'club_chat_message') && data.reference_id === getOpenConversationId();
     return {
       shouldShowAlert: !isOpenConversationMessage,
       shouldPlaySound: !isOpenConversationMessage,
@@ -195,6 +195,9 @@ export const resolveNotificationRoute = async (item, fallbackName = 'Someone') =
       screen: ROUTES.CHAT,
       params: { conversationId: item.reference_id, friendName: actorName },
     };
+  }
+  if (item.type === 'club_chat_message') {
+    return { stack: 'HomeTab', screen: ROUTES.CLUB_CHAT, params: { chatId: item.reference_id } };
   }
   if (item.type === 'cashback_pending') {
     return { stack: 'HomeTab', screen: ROUTES.VENUE_CASHBACK };

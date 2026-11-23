@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import i18n from './i18n';
 
 // Private chats inside a club: 2-5 people (the creator + up to 4 others), all members of that club.
 // Only the people in a chat can read it. Creating a chat / adding a person goes through database
@@ -44,10 +45,11 @@ export const deleteClubChatMessage = (id, senderId) =>
 // Friendly text for the errors the database functions raise
 export const chatErrorMessage = (error, fallback) => {
   const m = error?.message ?? '';
-  if (/at most 5/i.test(m)) return 'A private chat can have at most 5 people.';
-  if (/at least one/i.test(m)) return 'Pick at least one other member.';
-  if (/cannot (start|add)/i.test(m)) return 'You cannot chat with this member.';
-  if (/suspended/i.test(m)) return 'This club is suspended.';
-  if (/member of (the|this) club/i.test(m)) return 'Everyone in the chat must be a member of the club.';
+  const e = (k, d) => i18n.t('clubChats.err.' + k, { defaultValue: d });
+  if (/at most 5/i.test(m)) return e('max', 'A private chat can have at most 5 people.');
+  if (/at least one/i.test(m)) return e('atLeastOne', 'Pick at least one other member.');
+  if (/cannot (start|add)/i.test(m)) return e('cannot', 'You cannot chat with this member.');
+  if (/suspended/i.test(m)) return e('suspended', 'This club is suspended.');
+  if (/member of (the|this) club/i.test(m)) return e('notMember', 'Everyone in the chat must be a member of the club.');
   return fallback;
 };
