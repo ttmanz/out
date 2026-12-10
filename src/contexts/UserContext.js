@@ -13,6 +13,7 @@ const UserContext = createContext({
   hasAccess: true,
   venueAccess: { applies: false, locked: false, inTrial: false, subscribed: false, trialDaysLeft: 0 },
   isVenuePlan: false,
+  isFeatureVenuePlan: false,
   plans: [],
   myTier: 'free',
   featureMap: {},
@@ -90,6 +91,7 @@ export const UserProvider = ({ children }) => {
   const myTier = serverTier ?? resolveTierKey(profile, plans);
   const venueAccess = venueAccessStatus(profile, settings);
   const isVenuePlan = settings?.mode === 'venue_plan';
+  const isFeatureVenuePlan = settings?.mode === 'feature_venue_plan';
 
   const checkFeature = useCallback(
     (featureKey) => canAccessFeature(featureKey, { profile, settings, featureMap, unlockedFeatureKeys, myTier }),
@@ -102,7 +104,7 @@ export const UserProvider = ({ children }) => {
   );
 
   return (
-    <UserContext.Provider value={{ profile, refreshProfile, refreshFeatureConfig, hasAccess, canAccessFeature: checkFeature, isFeatureEnabled: checkFeatureEnabled, settings, monthlyPlan, plans, myTier, featureMap, venueAccess, isVenuePlan }}>
+    <UserContext.Provider value={{ profile, refreshProfile, refreshFeatureConfig, hasAccess, canAccessFeature: checkFeature, isFeatureEnabled: checkFeatureEnabled, settings, monthlyPlan, plans, myTier, featureMap, venueAccess, isVenuePlan, isFeatureVenuePlan }}>
       {children}
     </UserContext.Provider>
   );

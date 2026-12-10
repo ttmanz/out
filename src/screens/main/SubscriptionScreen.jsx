@@ -35,7 +35,7 @@ const packageForPlan = (offering, plan, profile) => {
 
 const SubscriptionScreen = ({ navigation, route, standalone = false }) => {
   const { t } = useTranslation();
-  const { profile, refreshProfile, settings, venueAccess, isVenuePlan, featureMap } = useUser();
+  const { profile, refreshProfile, settings, venueAccess, isVenuePlan, isFeatureVenuePlan, featureMap } = useUser();
   const lockedFeature = route?.params?.lockedFeature;
   const requiredTier = route?.params?.requiredTier;
   const [plans, setPlans] = useState([]);
@@ -50,10 +50,11 @@ const SubscriptionScreen = ({ navigation, route, standalone = false }) => {
   const isLevels = settings?.mode === 'levels';
   // Which plans to list depends on the admin's subscription mode:
   //  - venue_plan: members are free (no plans); venues see only the venue plans
+  //  - feature_venue_plan: venues see the venue plans, members the original member plans
   //  - levels: the tiered level plans (a plan can be switched off for venues)
   //  - every other (original Find-Mee) mode: the original untiered member plans
   const visiblePlans = plans.filter((p) => {
-    if (isVenuePlan) return p.audience === 'venue';
+    if (isVenuePlan || (isFeatureVenuePlan && isVenue)) return p.audience === 'venue';
     if (p.audience === 'venue') return false;
     if (isLevels) return !!p.tier_key && !(isVenue && p.venue_available === false);
     return !p.tier_key;

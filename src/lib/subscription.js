@@ -98,6 +98,10 @@ const isVenueLocked = (profile) =>
 //   any active subscription (any plan, any tier) is the sole requirement
 //   for everything — no subscription, no posting anywhere, full stop.
 //   The per-feature paid list does not apply in this mode.
+// - 'feature_venue_plan': members are free except the paid list (same rule as
+//   'free_except': any active subscription or a one-off unlock opens a paid feature).
+//   Venue accounts get a free trial then a paid venue plan for the venue tools
+//   (venueAccessStatus); an unpaid venue still works like a member otherwise.
 // - 'free_except_venue': members have full free access, same as 'free'.
 //   Venue accounts (account_type = 'venue_owner') get a 30-day trial from
 //   signup, then need an active subscription for the whole app.
@@ -131,7 +135,7 @@ export const canAccessFeature = (featureKey, { profile, settings, featureMap, un
     return hasActivePlan(profile) ? { allowed: true } : { allowed: false };
   }
 
-  // mode === 'free_except' — any active subscription bypasses the paid list entirely
+  // 'free_except' and 'feature_venue_plan' — any active subscription bypasses the paid list entirely
   if (hasActivePlan(profile)) return { allowed: true };
   const feature = featureMap?.[featureKey];
   if (!feature?.is_paid) return { allowed: true };
@@ -180,7 +184,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 // in the database, which is what actually enforces it — this is for the screens.
 export const venueAccessStatus = (profile, settings) => {
   const none = { applies: false, locked: false, inTrial: false, subscribed: false, trialDaysLeft: 0 };
-  if (settings?.mode !== 'venue_plan' || profile?.account_type !== 'venue_owner' || isBypassRole(profile)) return none;
+  if (!['venue_plan', 'feature_venue_plan'].includes(settings?.mode) || profile?.account_type !== 'venue_owner' || isBypassRole(profile)) return none;
   if (hasActivePlan(profile)) return { applies: true, locked: false, inTrial: false, subscribed: true, trialDaysLeft: 0 };
   const trialDays = settings?.venue_trial_days ?? 30;
   const trialEnd = new Date(profile.created_at).getTime() + trialDays * DAY_MS;

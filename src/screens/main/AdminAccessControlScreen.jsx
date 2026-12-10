@@ -26,6 +26,11 @@ const MODES = [
     label: 'Venue Plan',
     desc: 'Every member is free, with no levels. Venues get a free trial, then pay a venue plan (monthly, 6-month or yearly — prices under Plans) to use venue tools: offering rewards, confirming claims and vouchers. An unpaid venue still works like a member.',
   },
+  {
+    key: 'feature_venue_plan',
+    label: 'Feature + Venue Plan',
+    desc: 'Members are free, except the features marked Paid below: to use those a member needs a subscription (monthly, 6-month or yearly — prices under Plans) or a one-off unlock. Venues get a free trial, then pay a venue plan (monthly, 6-month or yearly) to use venue tools. Everything else stays free.',
+  },
   { key: 'free', label: 'Free', desc: 'Everyone has full access to every feature' },
   { key: 'free_until', label: 'Free Until…', desc: 'Free for everyone until a set date — after that, any active subscription (any plan, any tier) is required just to post anywhere. The paid list below does not apply in this mode.' },
   { key: 'free_except', label: 'Free Except…', desc: 'Everyone keeps full access, except the paid list below, which costs its one-off price unless subscribed (any plan, any tier)' },
@@ -68,7 +73,7 @@ const AdminAccessControlScreen = ({ navigation }) => {
 
   const handleSave = async () => {
     const days = parseInt(trialDays, 10);
-    if (mode === 'venue_plan' && (!Number.isFinite(days) || days < 0 || days > 365)) {
+    if ((mode === 'venue_plan' || mode === 'feature_venue_plan') && (!Number.isFinite(days) || days < 0 || days > 365)) {
       Alert.alert('Error', 'Enter the free trial length as a number of days between 0 and 365.');
       return;
     }
@@ -167,7 +172,7 @@ const AdminAccessControlScreen = ({ navigation }) => {
           </>
         )}
 
-        {mode === 'venue_plan' && (
+        {(mode === 'venue_plan' || mode === 'feature_venue_plan') && (
           <View style={styles.trialRow}>
             <Text style={styles.trialLabel}>Free trial for new venues</Text>
             <View style={styles.trialInputWrap}>
@@ -237,7 +242,9 @@ const AdminAccessControlScreen = ({ navigation }) => {
 
         <Text style={[styles.sectionLabel, { marginTop: 24 }]}>Paid / Premium Features</Text>
         <Text style={styles.sectionHint}>
-          {mode === 'free_except'
+          {mode === 'feature_venue_plan'
+            ? 'In effect: members need a subscription (any member or venue plan) or the one-off unlock to use a feature marked Paid. Features marked Free stay free for everyone. The database enforces this too.'
+            : mode === 'free_except'
             ? 'Right now: any subscribed member (any tier) posts these for free. Without a subscription, the one-off price applies.'
             : mode === 'free_until'
               ? 'Not in effect while mode is "Free Until" — after the date passes, any subscription alone unlocks everything, including these.'
