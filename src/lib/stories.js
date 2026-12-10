@@ -1,19 +1,40 @@
 import { supabase } from './supabase';
 
-export const STORY_EXPIRY_DAYS = 5;
+// How long a story stays visible. The real value lives in the database (app_settings.story_expiry_days,
+// changed by an admin, and the nightly cleanup uses the same number); 5 is only the fallback if it can't be read.
+let storyExpiryDays = 5;
+let storyExpiryLoadedAt = 0;
+export const getStoryExpiryDays = () => storyExpiryDays;
+
+const loadStoryExpiryDays = async () => {
+  if (Date.now() - storyExpiryLoadedAt < 10 * 60 * 1000) return;
+  try {
+    const { data } = await supabase.from('app_settings').select('value').eq('key', 'story_expiry_days').maybeSingle();
+    const n = Number(data?.value);
+    if (Number.isFinite(n) && n >= 1 && n <= 365) {
+      storyExpiryDays = n;
+      storyExpiryLoadedAt = Date.now();
+    }
+  } catch {
+    // keep the last known value
+  }
+};
 
 const expiryThreshold = () =>
-  new Date(Date.now() - STORY_EXPIRY_DAYS * 24 * 60 * 60 * 1000).toISOString();
+  new Date(Date.now() - storyExpiryDays * 24 * 60 * 60 * 1000).toISOString();
 
-export const getStories = () =>
-  supabase
+export const getStories = async () => {
+  await loadStoryExpiryDays();
+  return supabase
     .from('stories')
     .select('*, profiles:user_id(full_name, photo_url), story_likes(count)')
     .gte('created_at', expiryThreshold())
     .order('created_at', { ascending: false })
     .limit(50);
+};
 
 export const getFriendStories = async (userId) => {
+  await loadStoryExpiryDays();
   const { data: friendships, error: fErr } = await supabase
     .from('friendships')
     .select('requester_id, addressee_id')

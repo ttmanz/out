@@ -12,7 +12,7 @@ import { useFeatureGate } from '../../hooks/useFeatureGate';
 import GradientBorder from '../../components/common/GradientBorder';
 import { ROUTES } from '../../constants/routes';
 import {
-  getStories, getFriendStories, STORY_EXPIRY_DAYS, adminDeleteStory, deleteStory,
+  getStories, getFriendStories, getStoryExpiryDays, adminDeleteStory, deleteStory,
   getStoryReplies, createStoryReply,
   getMyStoryLikes, getMyStorySaves, likeStory, unlikeStory, saveStory, unsaveStory,
   getSavedStories,
@@ -29,7 +29,7 @@ import EmojiPickerButton from '../../components/common/EmojiPickerButton';
 import { LiveTabButton } from '../../components/common/LiveTabButton';
 
 const daysLeft = (createdAt) => {
-  const ms = new Date(createdAt).getTime() + STORY_EXPIRY_DAYS * 24 * 60 * 60 * 1000 - Date.now();
+  const ms = new Date(createdAt).getTime() + getStoryExpiryDays() * 24 * 60 * 60 * 1000 - Date.now();
   return Math.ceil(ms / (1000 * 60 * 60 * 24));
 };
 
