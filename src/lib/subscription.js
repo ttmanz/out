@@ -135,7 +135,14 @@ export const canAccessFeature = (featureKey, { profile, settings, featureMap, un
     return hasActivePlan(profile) ? { allowed: true } : { allowed: false };
   }
 
-  // 'free_except' and 'feature_venue_plan' — any active subscription bypasses the paid list entirely
+  // 'feature_venue_plan': a Paid feature needs a subscription (no one-off unlock). The feature is
+  // still shown; the app explains it and shows the prices when it is tapped.
+  if (mode === 'feature_venue_plan') {
+    if (hasActivePlan(profile) || !featureMap?.[featureKey]?.is_paid) return { allowed: true };
+    return { allowed: false, locked: true, paidFeature: true, featureKey };
+  }
+
+  // mode === 'free_except' — any active subscription bypasses the paid list entirely
   if (hasActivePlan(profile)) return { allowed: true };
   const feature = featureMap?.[featureKey];
   if (!feature?.is_paid) return { allowed: true };

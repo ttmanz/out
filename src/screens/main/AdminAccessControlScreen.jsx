@@ -29,7 +29,7 @@ const MODES = [
   {
     key: 'feature_venue_plan',
     label: 'Feature + Venue Plan',
-    desc: 'Members are free, except the features marked Paid below: to use those a member needs a subscription (monthly, 6-month or yearly — prices under Plans) or a one-off unlock. Venues get a free trial, then pay a venue plan (monthly, 6-month or yearly) to use venue tools. Everything else stays free.',
+    desc: 'Members are free, except the features marked Paid below: to use those a member needs a subscription (monthly, 6-month or yearly — prices under Plans); there is no single-feature purchase. Every feature is still shown: tapping a Paid one explains it and shows the prices. Venues get a free trial, then pay a venue plan (monthly, 6-month or yearly) to use venue tools. Everything else stays free.',
   },
   { key: 'free', label: 'Free', desc: 'Everyone has full access to every feature' },
   { key: 'free_until', label: 'Free Until…', desc: 'Free for everyone until a set date — after that, any active subscription (any plan, any tier) is required just to post anywhere. The paid list below does not apply in this mode.' },
@@ -243,7 +243,7 @@ const AdminAccessControlScreen = ({ navigation }) => {
         <Text style={[styles.sectionLabel, { marginTop: 24 }]}>Paid / Premium Features</Text>
         <Text style={styles.sectionHint}>
           {mode === 'feature_venue_plan'
-            ? 'In effect: members need a subscription (any member or venue plan) or the one-off unlock to use a feature marked Paid. Features marked Free stay free for everyone. The database enforces this too.'
+            ? 'In effect: members need a subscription (any member or venue plan) to use a feature marked Paid — there is no one-off purchase in this mode, so the price box is ignored. Features marked Free stay free for everyone. The database enforces this too.'
             : mode === 'free_except'
             ? 'Right now: any subscribed member (any tier) posts these for free. Without a subscription, the one-off price applies.'
             : mode === 'free_until'

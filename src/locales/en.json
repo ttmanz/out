@@ -73,7 +73,11 @@
     "venueBannerTrial": "Venue free trial: {{days}} day(s) left — tap to see plans",
     "venueBannerLocked": "Your venue free trial has ended — tap to subscribe and keep using venue tools",
     "lockedTitle": "{{feature}} is locked",
-    "lockedBody": "{{feature}} is included from the {{level}} level. Choose a plan below to unlock it."
+    "lockedBody": "{{feature}} is included from the {{level}} level. Choose a plan below to unlock it.",
+    "paidFeatureTitle": "{{feature}} is a paid feature",
+    "paidFeatureBody": "Subscribe to get access to this feature. Plans:",
+    "paidFeatureSubscribe": "Subscribe",
+    "paidFeatureNotNow": "Not now"
   },
   "auth": {
     "login": "Log In",
@@ -178,6 +182,7 @@
     "clipOfDay": "Clip of the Day",
     "clipOfDayDesc": "Share a video clip with everyone this week",
     "unlockWith": "Unlock with {{level}}",
+    "paidFeature": "Subscribe to unlock",
     "communityWatch": "Community Watch",
     "communityWatchDesc": "Look out for each other, with live photos & video"
   },

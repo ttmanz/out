@@ -7,6 +7,7 @@ import { ROUTES } from '../../constants/routes';
 import { signOut } from '../../lib/auth';
 import { useUser } from '../../contexts/UserContext';
 import { tierLabel } from '../../lib/subscription';
+import { showPaidFeaturePrompt } from '../../lib/paidFeaturePrompt';
 import LanguagePicker from '../../components/common/LanguagePicker';
 import { GradientIconCircle } from '../../components/common/GradientIcon';
 
@@ -59,7 +60,7 @@ const FeatureCard = ({ icon, title, description, onPress, lockLabel }) => (
 
 const HomeScreen = ({ navigation }) => {
   const { t } = useTranslation();
-  const { profile, isFeatureEnabled, canAccessFeature } = useUser();
+  const { profile, isFeatureEnabled, canAccessFeature, featureMap, plans } = useUser();
   const statusBarHeight = StatusBar.currentHeight ?? 44;
 
   const isRestricted = profile?.status === 'restricted';
@@ -125,10 +126,12 @@ const HomeScreen = ({ navigation }) => {
                 icon={f.icon}
                 title={t(f.titleKey)}
                 description={t(f.descKey)}
-                lockLabel={locked ? t('home.unlockWith', { level: tierLabel(access.requiredTier) }) : null}
-                onPress={() => (locked
-                  ? navigation.navigate(ROUTES.SUBSCRIPTION, { lockedFeature: f.featureKey, requiredTier: access.requiredTier })
-                  : navigation.navigate(f.route))}
+                lockLabel={locked ? (access.paidFeature ? t('home.paidFeature') : t('home.unlockWith', { level: tierLabel(access.requiredTier) })) : null}
+                onPress={() => {
+                  if (!locked) navigation.navigate(f.route);
+                  else if (access.paidFeature) showPaidFeaturePrompt({ t, navigation, featureLabel: t(f.titleKey), plans, profile });
+                  else navigation.navigate(ROUTES.SUBSCRIPTION, { lockedFeature: f.featureKey, requiredTier: access.requiredTier });
+                }}
               />
             );
           })}
