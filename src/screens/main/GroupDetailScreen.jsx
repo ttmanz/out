@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import {
-  View, Text, Image, ScrollView, TouchableOpacity, StyleSheet,
+  View, Text, ScrollView, TouchableOpacity, StyleSheet,
   ActivityIndicator, RefreshControl, TextInput, Alert, Share,
 } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
@@ -23,6 +23,7 @@ import { useUser } from '../../contexts/UserContext';
 import AdBanner from '../../components/common/AdBanner';
 import ProfileBanner from '../../components/common/ProfileBanner';
 import LinkPreviewCard from '../../components/common/LinkPreviewCard';
+import FeedMedia from '../../components/common/FeedMedia';
 import LinkInput from '../../components/common/LinkInput';
 import PhotoPicker from '../../components/common/PhotoPicker';
 import BackHeader from '../../components/common/BackHeader';
@@ -311,7 +312,7 @@ const GroupDetailScreen = ({ navigation, route }) => {
         </View>
 
         {!!item.text && <Text style={styles.postText}>{item.text}</Text>}
-        {!!item.photo_url && <Image source={{ uri: item.photo_url }} style={styles.postPhoto} resizeMode="cover" />}
+        <FeedMedia photo={item.photo_url} style={styles.postPhoto} />
         {!!item.link_url && <LinkPreviewCard url={item.link_url} title={item.link_title} image={item.link_image} domain={item.link_domain} />}
 
         <View style={styles.actionsRow}>

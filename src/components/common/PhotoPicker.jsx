@@ -13,7 +13,7 @@ const VideoPreview = ({ uri, style }) => {
   return <VideoView player={player} style={style} contentFit="cover" nativeControls />;
 };
 
-const PhotoPicker = ({ uri, onChange, aspect = [16, 9], allowVideo = false }) => {
+const PhotoPicker = ({ uri, onChange, aspect = [4, 5], allowVideo = false }) => {
   const [processing, setProcessing] = useState(false);
 
   const pick = async () => {

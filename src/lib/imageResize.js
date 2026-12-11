@@ -8,7 +8,7 @@ import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 // data-cost-sensitive audience (prepaid mobile data is expensive in
 // many markets) — still sharp at typical phone screen
 // widths, just not archival quality.
-const MAX_EDGE = 1024;
+const MAX_EDGE = 1350;
 
 const getSize = (uri) => new Promise((resolve, reject) => {
   Image.getSize(uri, (width, height) => resolve({ width, height }), reject);

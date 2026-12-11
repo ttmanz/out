@@ -1,10 +1,9 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import {
-  View, Text, Image, FlatList, TouchableOpacity, StyleSheet,
+  View, Text, FlatList, TouchableOpacity, StyleSheet,
   ActivityIndicator, RefreshControl, Alert, TextInput, Share,
 } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
-import { useVideoPlayer, VideoView } from 'expo-video';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { COLORS } from '../../constants/colors';
@@ -24,6 +23,7 @@ import AdBanner from '../../components/common/AdBanner';
 import BackHeader from '../../components/common/BackHeader';
 import ReportModal from '../../components/common/ReportModal';
 import LinkPreviewCard from '../../components/common/LinkPreviewCard';
+import FeedMedia from '../../components/common/FeedMedia';
 import Avatar from '../../components/common/Avatar';
 import EmojiPickerButton from '../../components/common/EmojiPickerButton';
 import { LiveTabButton } from '../../components/common/LiveTabButton';
@@ -43,11 +43,6 @@ const ExpiryBadge = ({ createdAt }) => {
       </Text>
     </View>
   );
-};
-
-const StoryVideo = ({ uri }) => {
-  const player = useVideoPlayer(uri, (p) => { p.loop = true; });
-  return <VideoView player={player} style={styles.media} contentFit="cover" nativeControls />;
 };
 
 const StoryCard = ({
@@ -99,10 +94,7 @@ const StoryCard = ({
         )}
       </View>
       {!!item.text && <Text style={styles.storyText}>{item.text}</Text>}
-      {!!item.photo_url && (
-        <Image source={{ uri: item.photo_url }} style={styles.media} resizeMode="cover" />
-      )}
-      {!!item.video_url && <StoryVideo uri={item.video_url} />}
+      <FeedMedia photo={item.photo_url} video={item.video_url} style={styles.media} />
       {!!item.link_url && (
         <LinkPreviewCard url={item.link_url} title={item.link_title} image={item.link_image} domain={item.link_domain} />
       )}

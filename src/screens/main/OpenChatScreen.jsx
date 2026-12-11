@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import {
-  View, Text, Image, FlatList, TouchableOpacity, StyleSheet,
+  View, Text, FlatList, TouchableOpacity, StyleSheet,
   ActivityIndicator, RefreshControl, TextInput, Alert,
 } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
@@ -20,6 +20,7 @@ import { useUser } from '../../contexts/UserContext';
 import AdBanner from '../../components/common/AdBanner';
 import ProfileBanner from '../../components/common/ProfileBanner';
 import LinkPreviewCard from '../../components/common/LinkPreviewCard';
+import FeedMedia from '../../components/common/FeedMedia';
 import BackHeader from '../../components/common/BackHeader';
 import ReportModal from '../../components/common/ReportModal';
 import Avatar from '../../components/common/Avatar';
@@ -198,7 +199,7 @@ const OpenChatScreen = ({ navigation, route }) => {
 
         <Text style={styles.title}>{item.title}</Text>
         {!!item.venue && <Text style={styles.venue}>📍 {item.venue}</Text>}
-        {!!item.photo_url && <Image source={{ uri: item.photo_url }} style={styles.postPhoto} resizeMode="cover" />}
+        <FeedMedia photo={item.photo_url} style={styles.postPhoto} />
         {!!item.link_url && <LinkPreviewCard url={item.link_url} title={item.link_title} image={item.link_image} domain={item.link_domain} />}
 
         <TouchableOpacity style={styles.replyToggle} onPress={() => toggleReplies(item.id)}>
