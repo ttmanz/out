@@ -3,7 +3,7 @@ module.exports = () => {
     name: "Find - Mee",
     slug: "find-mee",
     scheme: "outandaround",
-    version: "1.0.0",
+    version: "1.1.0",
     // "default" so large-screen Android (tablets/foldables) is not orientation-locked;
     // iPhone stays portrait via UISupportedInterfaceOrientations below.
     orientation: "default",
